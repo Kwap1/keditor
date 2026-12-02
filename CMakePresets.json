@@ -1,0 +1,74 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_EXPORT_COMPILE_COMMANDS": "ON" },
+      "condition": {
+        "type": "inList",
+        "string": "${hostSystemName}",
+        "list": ["Linux", "Darwin"]
+      }
+    },
+    {
+      "name": "gcc-base",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": { "CMAKE_C_COMPILER": "gcc", "CMAKE_CXX_COMPILER": "g++" }
+    },
+    {
+      "name": "clang-base",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": { "CMAKE_C_COMPILER": "clang", "CMAKE_CXX_COMPILER": "clang++" }
+    },
+
+    { "name": "debug", "displayName": "Debug (default compiler)", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "release", "displayName": "Release (default compiler)", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "asan", "displayName": "Debug + ASan/UBSan", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "TEXTEDITOR_ENABLE_SANITIZERS": "ON" } },
+    { "name": "ci", "displayName": "CI (strict warnings)", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "TEXTEDITOR_WARNINGS_AS_ERRORS": "ON" } },
+
+    { "name": "gcc-debug", "displayName": "GCC Debug", "inherits": "gcc-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "gcc-release", "displayName": "GCC Release", "inherits": "gcc-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "clang-debug", "displayName": "Clang Debug", "inherits": "clang-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "clang-release", "displayName": "Clang Release", "inherits": "clang-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } }
+  ],
+  "buildPresets": [
+    { "name": "debug",         "configurePreset": "debug",         "jobs": 0 },
+    { "name": "release",       "configurePreset": "release",       "jobs": 0 },
+    { "name": "asan",          "configurePreset": "asan",          "jobs": 0 },
+    { "name": "ci",            "configurePreset": "ci",            "jobs": 0 },
+    { "name": "gcc-debug",     "configurePreset": "gcc-debug",     "jobs": 0 },
+    { "name": "gcc-release",   "configurePreset": "gcc-release",   "jobs": 0 },
+    { "name": "clang-debug",   "configurePreset": "clang-debug",   "jobs": 0 },
+    { "name": "clang-release", "configurePreset": "clang-release", "jobs": 0 }
+  ],
+  "testPresets": [
+    { "name": "debug", "configurePreset": "debug",
+      "output": { "outputOnFailure": true } },
+    { "name": "asan", "configurePreset": "asan",
+      "output": { "outputOnFailure": true } }
+  ],
+  "workflowPresets": [
+    {
+      "name": "debug",
+      "steps": [
+        { "type": "configure", "name": "debug" },
+        { "type": "build",     "name": "debug" },
+        { "type": "test",      "name": "debug" }
+      ]
+    }
+  ]
+}

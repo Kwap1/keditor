@@ -1,0 +1,52 @@
+# Build output
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.cmake
+!cmake/*.cmake
+!CMakePresets.json
+CMakeUserPresets.json
+
+# compile_commands.json is generated, symlink it for clangd if you want
+compile_commands.json
+
+# Compiled objects and binaries
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Editors and IDEs
+.vscode/
+.idea/
+.vs/
+.kdev4/
+*.kdev4
+.project
+.cproject
+.settings/
+*.swp
+*~
+
+# Caches
+.cache/
+.clangd/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Debug and profiling
+*.dSYM/
+*.pdb
+core.*
+vgcore.*
+perf.data*

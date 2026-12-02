@@ -1,0 +1,23 @@
+# embed_json_dir(DIR <dir> OUTPUT <file.cpp> HEADER <include> NAMESPACE <ns> VARIABLE <name>)
+function(embed_json_dir)
+    cmake_parse_arguments(ARG "" "DIR;OUTPUT;HEADER;NAMESPACE;VARIABLE" "" ${ARGN})
+
+    file(GLOB files CONFIGURE_DEPENDS "${ARG_DIR}/*.json")
+
+    set(content "#include \"${ARG_HEADER}\"\n")
+    string(APPEND content "namespace ${ARG_NAMESPACE} {\n")
+    string(APPEND content "const std::vector<BuiltinResource> ${ARG_VARIABLE} = {\n")
+    foreach(f IN LISTS files)
+        get_filename_component(id "${f}" NAME_WE)
+        file(READ "${f}" data)
+        string(APPEND content "    {\"${id}\", R\"JSON(${data})JSON\"},\n")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${f}")
+    endforeach()
+    string(APPEND content "};\n}\n")
+
+    # Only touch the real file if the content changed (avoids pointless rebuilds)
+    get_filename_component(out_dir "${ARG_OUTPUT}" DIRECTORY)
+    file(MAKE_DIRECTORY "${out_dir}")
+    file(WRITE "${ARG_OUTPUT}.tmp" "${content}")
+    file(COPY_FILE "${ARG_OUTPUT}.tmp" "${ARG_OUTPUT}" ONLY_IF_DIFFERENT)
+endfunction()

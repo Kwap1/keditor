@@ -1,0 +1,26 @@
+# Normalize line endings
+* text=auto
+
+# Source files always use LF
+*.cpp  text eol=lf
+*.hpp  text eol=lf
+*.h    text eol=lf
+*.c    text eol=lf
+*.cmake text eol=lf
+CMakeLists.txt text eol=lf
+*.sh   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+
+# Windows-only scripts
+*.bat  text eol=crlf
+
+# Binaries
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.ttf  binary
+*.otf  binary
+
+# GitHub language stats: don't count vendored code
+external/** linguist-vendored
